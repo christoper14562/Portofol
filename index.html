@@ -4,11 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Christopher Juan Manuel Susanto | Digital Portfolio</title>
-  <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- FontAwesome Icons CDN -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <!-- Google Fonts: Inter & JetBrains Mono -->
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <script>
     tailwind.config = {
@@ -20,13 +17,13 @@
           },
           colors: {
             exec: {
-              bg: '#F4F5F7',       /* Clean Light Slate Gray */
-              card: '#FFFFFF',     /* Pure Crisp White */
-              subtle: '#F8FAFC',   /* Soft Surface Tint */
-              dark: '#0F172A',     /* Executive Navy-Black */
-              accent: '#1D4ED8',   /* Royal Cobalt Blue */
-              muted: '#64748B',    /* Cool Slate Gray */
-              border: '#E2E8F0'    /* Crisp Hairline Border */
+              bg: '#F4F5F7',
+              card: '#FFFFFF',
+              subtle: '#F8FAFC',
+              dark: '#0F172A',
+              accent: '#1D4ED8',
+              muted: '#64748B',
+              border: '#E2E8F0'
             }
           }
         }
@@ -34,8 +31,6 @@
     }
   </script>
   <style>
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     .bento-card {
       background-color: #FFFFFF;
       border: 1px solid #E2E8F0;
@@ -46,35 +41,32 @@
       border-color: #CBD5E1;
       box-shadow: 0 12px 28px -8px rgba(15, 23, 42, 0.06);
     }
+    section[id] { scroll-margin-top: 96px; }
   </style>
 </head>
 <body class="bg-exec-bg text-exec-dark font-sans antialiased selection:bg-exec-accent selection:text-white" onclick="closeAllDropdowns(event)">
 
   <!-- Floating Top Navigation Bar -->
   <header class="sticky top-0 z-40 pt-4 px-4 sm:px-6">
-    <div class="max-w-6xl mx-auto bg-white/85 backdrop-blur-md border border-exec-border rounded-2xl px-6 py-3.5 flex items-center justify-between shadow-sm">
-      <div class="flex items-center gap-3 cursor-pointer" onclick="backToHome()">
-        <div class="w-8 h-8 rounded-lg bg-exec-dark text-white flex items-center justify-center font-bold text-xs tracking-tighter">
-          CJ
-        </div>
+    <div class="max-w-6xl mx-auto bg-white/90 backdrop-blur-md border border-exec-border rounded-2xl px-5 py-3.5 flex items-center justify-between shadow-sm">
+      <div class="flex items-center gap-3 cursor-pointer" onclick="scrollToSection('about')">
+        <div class="w-8 h-8 rounded-lg bg-exec-dark text-white flex items-center justify-center font-bold text-xs">CJ</div>
         <span class="font-bold text-sm sm:text-base tracking-tight text-exec-dark">C. Juan Susanto</span>
-        <span class="hidden sm:inline-flex items-center gap-1.5 text-[11px] font-mono px-2.5 py-0.5 bg-slate-100 text-exec-muted rounded-full border border-exec-border" id="wib-clock">
-          WIB 00:00:00
-        </span>
+        <span class="hidden sm:inline-flex items-center text-[11px] font-mono px-2.5 py-0.5 bg-slate-100 text-exec-muted rounded-full border border-exec-border" id="wib-clock">WIB 00:00:00</span>
       </div>
       
-      <nav id="main-nav" class="hidden md:flex items-center space-x-7 text-xs font-medium text-exec-muted">
-        <a href="#about" class="hover:text-exec-dark transition">Overview</a>
-        <a href="#skills" class="hover:text-exec-dark transition">Core Stack</a>
-        <a href="#projects" class="hover:text-exec-dark transition">Projects</a>
-        <a href="#certifications" class="hover:text-exec-dark transition">Credentials</a>
-        <a href="#experience" class="hover:text-exec-dark transition">Experience</a>
-        <a href="#contact" class="hover:text-exec-dark transition">Contact</a>
+      <nav id="main-nav" class="hidden md:flex items-center space-x-2 text-xs font-medium text-exec-muted">
+        <button onclick="scrollToSection('about')" data-target="about" class="nav-btn px-3 py-1.5 rounded-lg bg-slate-100 text-exec-dark font-semibold transition">Overview</button>
+        <button onclick="scrollToSection('skills')" data-target="skills" class="nav-btn px-3 py-1.5 rounded-lg hover:text-exec-dark hover:bg-slate-50 transition">Core Stack</button>
+        <button onclick="scrollToSection('projects')" data-target="projects" class="nav-btn px-3 py-1.5 rounded-lg hover:text-exec-dark hover:bg-slate-50 transition">Projects</button>
+        <button onclick="scrollToSection('certifications')" data-target="certifications" class="nav-btn px-3 py-1.5 rounded-lg hover:text-exec-dark hover:bg-slate-50 transition">Credentials</button>
+        <button onclick="scrollToSection('experience')" data-target="experience" class="nav-btn px-3 py-1.5 rounded-lg hover:text-exec-dark hover:bg-slate-50 transition">Experience</button>
+        <button onclick="scrollToSection('contact')" data-target="contact" class="nav-btn px-3 py-1.5 rounded-lg hover:text-exec-dark hover:bg-slate-50 transition">Contact</button>
       </nav>
 
-      <div class="flex items-center gap-2.5">
+      <div class="flex items-center gap-2">
         <a href="CV - Christopher Juan Manuel Susanto binus.pdf" download="CV - Christopher Juan Manuel Susanto.pdf" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-exec-dark hover:bg-exec-accent text-white text-xs font-medium rounded-xl transition">
-          <i class="fa-solid fa-arrow-down-to-bracket text-[10px]"></i> Resume
+          <i class="fa-solid fa-download text-[10px]"></i> Resume
         </a>
         <button onclick="openAdminModal()" class="w-8 h-8 rounded-xl border border-exec-border flex items-center justify-center text-xs text-exec-muted hover:text-exec-dark hover:bg-slate-50 transition" title="Admin Panel">
           <i class="fa-solid fa-lock"></i>
@@ -88,8 +80,6 @@
     
     <!-- HERO BENTO GRID -->
     <section id="about" class="grid grid-cols-1 md:grid-cols-12 gap-4">
-      
-      <!-- Tile 1: Main Intro & Name (Span 8) -->
       <div class="md:col-span-8 bento-card p-8 md:p-10 flex flex-col justify-between space-y-8">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-medium">
@@ -110,9 +100,9 @@
         </div>
 
         <div class="pt-2 flex flex-wrap items-center gap-3">
-          <a href="#projects" class="px-5 py-2.5 bg-exec-dark hover:bg-exec-accent text-white text-xs font-semibold rounded-xl transition flex items-center gap-2">
+          <button onclick="scrollToSection('projects')" class="px-5 py-2.5 bg-exec-dark hover:bg-exec-accent text-white text-xs font-semibold rounded-xl transition flex items-center gap-2">
             Explore Work <i class="fa-solid fa-arrow-down text-[10px]"></i>
-          </a>
+          </button>
           <a href="CV - Christopher Juan Manuel Susanto binus.pdf" download="CV - Christopher Juan Manuel Susanto.pdf" class="px-5 py-2.5 bg-slate-100 hover:bg-slate-200 text-exec-dark text-xs font-semibold rounded-xl border border-exec-border transition flex items-center gap-2">
             <i class="fa-solid fa-download text-[11px]"></i> Download CV
           </a>
@@ -124,7 +114,6 @@
         </div>
       </div>
 
-      <!-- Tile 2: Profile Photo Card (Span 4) -->
       <div class="md:col-span-4 bento-card p-3 flex flex-col justify-between">
         <div class="w-full h-[340px] md:h-full min-h-[340px] rounded-2xl overflow-hidden relative bg-slate-100">
           <img src="profile2.jpeg" class="w-full h-full object-cover" alt="Christopher Juan Manuel Susanto">
@@ -138,7 +127,6 @@
         </div>
       </div>
 
-      <!-- Tile 3: Currently Focused On (Full Width Bento Strip - Span 12) -->
       <div class="md:col-span-12 bento-card p-6 md:p-7 space-y-4">
         <div class="flex items-center justify-between">
           <div class="flex items-center gap-2">
@@ -150,9 +138,664 @@
 
         <div id="currently-list" class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div class="bg-exec-subtle p-5 rounded-2xl border border-exec-border flex items-start gap-4">
-            <div class="w-10 h-10 rounded-xl bg-blue-50 text-exec-accent border border-blue-100 flex items-center justify-center font-mono text-xs font-bold flex-shrink-0">
-              01
-            </div>
+            <div class="w-10 h-10 rounded-xl bg-blue-50 text-exec-accent border border-blue-100 flex items-center justify-center font-mono text-xs font-bold flex-shrink-0">01</div>
             <div class="space-y-1">
               <span class="text-[10px] font-mono uppercase tracking-wider text-exec-accent font-semibold">Hackathon</span>
-              <p class="text-xs text-exec-dark leading-relaxed">Participating in the <strong>Hackathon IBM</strong>, building
+              <p class="text-xs text-exec-dark leading-relaxed">Participating in the <strong>Hackathon IBM</strong>, building AI-driven data intelligence solutions and intelligent agent workflows.</p>
+            </div>
+          </div>
+
+          <div class="bg-exec-subtle p-5 rounded-2xl border border-exec-border flex items-start gap-4">
+            <div class="w-10 h-10 rounded-xl bg-slate-200/70 text-exec-dark border border-exec-border flex items-center justify-center font-mono text-xs font-bold flex-shrink-0">02</div>
+            <div class="space-y-1">
+              <span class="text-[10px] font-mono uppercase tracking-wider text-exec-muted font-semibold">Bootcamp</span>
+              <p class="text-xs text-exec-dark leading-relaxed">Enrolled in the <strong>Udemy Data Analytics Camp</strong>, sharpening skills in advanced Power BI, Tableau, and complex SQL data modeling.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CORE CAPABILITIES -->
+    <section id="skills" class="space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 px-1">
+        <div>
+          <p class="text-xs font-mono uppercase tracking-widest text-exec-accent font-semibold">01 / Technical Core</p>
+          <h2 class="text-2xl md:text-3xl font-bold tracking-tight text-exec-dark mt-1">Skills & Capabilities</h2>
+        </div>
+        <p class="text-xs text-exec-muted max-w-sm">Tools and frameworks used for building data analytics, relational models, and AI workflows.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="bento-card p-7 flex flex-col justify-between space-y-6">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <div class="w-11 h-11 rounded-2xl bg-amber-50 border border-amber-200/70 flex items-center justify-center text-lg text-amber-600"><i class="fa-solid fa-chart-pie"></i></div>
+              <span class="text-[11px] font-mono text-exec-muted bg-slate-100 px-2.5 py-1 rounded-lg">BI & Visuals</span>
+            </div>
+            <h3 class="text-lg font-bold text-exec-dark">Business Intelligence</h3>
+            <p class="text-xs text-exec-muted leading-relaxed">Power BI, Tableau, and Looker Studio for building executive dashboards and interactive data storytelling.</p>
+          </div>
+          <div class="pt-4 border-t border-exec-border flex flex-wrap gap-1.5">
+            <span class="text-[10px] font-mono px-2.5 py-1 rounded-md bg-slate-100 text-exec-dark">Power BI</span>
+            <span class="text-[10px] font-mono px-2.5 py-1 rounded-md bg-slate-100 text-exec-dark">Tableau</span>
+            <span class="text-[10px] font-mono px-2.5 py-1 rounded-md bg-slate-100 text-exec-dark">Looker Studio</span>
+          </div>
+        </div>
+
+        <div class="bento-card p-7 flex flex-col justify-between space-y-6">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <div class="w-11 h-11 rounded-2xl bg-emerald-50 border border-emerald-200/70 flex items-center justify-center text-lg text-emerald-600"><i class="fa-solid fa-database"></i></div>
+              <span class="text-[11px] font-mono text-exec-muted bg-slate-100 px-2.5 py-1 rounded-lg">Data Engine</span>
+            </div>
+            <h3 class="text-lg font-bold text-exec-dark">Database Systems</h3>
+            <p class="text-xs text-exec-muted leading-relaxed">Oracle Architecture, SQL Language, and Advanced Excel for complex relational data querying and ERD modeling.</p>
+          </div>
+          <div class="pt-4 border-t border-exec-border flex flex-wrap gap-1.5">
+            <span class="text-[10px] font-mono px-2.5 py-1 rounded-md bg-slate-100 text-exec-dark">Oracle</span>
+            <span class="text-[10px] font-mono px-2.5 py-1 rounded-md bg-slate-100 text-exec-dark">SQL</span>
+            <span class="text-[10px] font-mono px-2.5 py-1 rounded-md bg-slate-100 text-exec-dark">Advanced Excel</span>
+          </div>
+        </div>
+
+        <div class="bg-exec-dark text-white rounded-3xl p-7 border border-slate-800 shadow-lg flex flex-col justify-between space-y-6">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <div class="w-11 h-11 rounded-2xl bg-white/10 border border-white/15 flex items-center justify-center text-lg text-sky-400"><i class="fa-solid fa-robot"></i></div>
+              <span class="text-[11px] font-mono text-slate-300 bg-white/10 px-2.5 py-1 rounded-lg">Automation</span>
+            </div>
+            <h3 class="text-lg font-bold text-white">AI Agents & Workflows</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">Langflow, IBM Bob, and Google Workspace integrations for automated intelligence and productivity pipelines.</p>
+          </div>
+          <div class="pt-4 border-t border-white/10 flex flex-wrap gap-1.5">
+            <span class="text-[10px] font-mono px-2.5 py-1 rounded-md bg-white/10 text-slate-200">Langflow</span>
+            <span class="text-[10px] font-mono px-2.5 py-1 rounded-md bg-white/10 text-slate-200">IBM Bob</span>
+            <span class="text-[10px] font-mono px-2.5 py-1 rounded-md bg-white/10 text-slate-200">Workspace</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURED PROJECTS -->
+    <section id="projects" class="space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 px-1">
+        <div>
+          <p class="text-xs font-mono uppercase tracking-widest text-exec-accent font-semibold">02 / Selected Work</p>
+          <h2 class="text-2xl md:text-3xl font-bold tracking-tight text-exec-dark mt-1">Featured Projects</h2>
+        </div>
+        <p class="text-xs text-exec-muted">Klik salah satu kartu project untuk melihat detail & kontribusi peran saya.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+        <div onclick="openProject('tokopedia')" class="md:col-span-7 bento-card p-4 group cursor-pointer flex flex-col justify-between space-y-4">
+          <div class="h-72 rounded-2xl overflow-hidden bg-slate-100 border border-exec-border relative">
+            <img src="tokopedia.jpeg" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" alt="Tokopedia Analysis">
+            <div class="absolute inset-0 bg-slate-900/40 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+              <span class="px-4 py-2 bg-white text-exec-dark text-xs font-semibold rounded-xl shadow-lg flex items-center gap-2">Inspect Case Study <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i></span>
+            </div>
+          </div>
+          <div class="px-2 pb-1 flex items-center justify-between">
+            <div>
+              <span class="text-[10px] font-mono uppercase text-exec-accent font-semibold">Documentation & ERD</span>
+              <h3 class="font-bold text-lg text-exec-dark group-hover:text-exec-accent transition">Tokopedia Data Analysis</h3>
+            </div>
+            <div class="w-9 h-9 rounded-xl bg-slate-100 group-hover:bg-exec-dark group-hover:text-white flex items-center justify-center transition"><i class="fa-solid fa-arrow-right text-xs"></i></div>
+          </div>
+        </div>
+
+        <div onclick="openProject('enther')" class="md:col-span-5 bento-card p-4 group cursor-pointer flex flex-col justify-between space-y-4">
+          <div class="h-72 rounded-2xl overflow-hidden bg-slate-100 border border-exec-border relative">
+            <img src="Enther.jpeg" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" alt="Enther UI/UX">
+            <div class="absolute inset-0 bg-slate-900/40 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+              <span class="px-4 py-2 bg-white text-exec-dark text-xs font-semibold rounded-xl shadow-lg flex items-center gap-2">Inspect Case Study <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i></span>
+            </div>
+          </div>
+          <div class="px-2 pb-1 flex items-center justify-between">
+            <div>
+              <span class="text-[10px] font-mono uppercase text-exec-accent font-semibold">Figma Prototype</span>
+              <h3 class="font-bold text-lg text-exec-dark group-hover:text-exec-accent transition">Enther UI/UX Design</h3>
+            </div>
+            <div class="w-9 h-9 rounded-xl bg-slate-100 group-hover:bg-exec-dark group-hover:text-white flex items-center justify-center transition"><i class="fa-solid fa-arrow-right text-xs"></i></div>
+          </div>
+        </div>
+
+        <div onclick="openProject('starwave')" class="md:col-span-5 bento-card p-4 group cursor-pointer flex flex-col justify-between space-y-4">
+          <div class="h-72 rounded-2xl overflow-hidden bg-slate-100 border border-exec-border relative">
+            <img src="Starwave.jpeg" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" alt="Starwave">
+            <div class="absolute inset-0 bg-slate-900/40 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+              <span class="px-4 py-2 bg-white text-exec-dark text-xs font-semibold rounded-xl shadow-lg flex items-center gap-2">Inspect Case Study <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i></span>
+            </div>
+          </div>
+          <div class="px-2 pb-1 flex items-center justify-between">
+            <div>
+              <span class="text-[10px] font-mono uppercase text-exec-accent font-semibold">Figma Prototype</span>
+              <h3 class="font-bold text-lg text-exec-dark group-hover:text-exec-accent transition">Starwave Interface</h3>
+            </div>
+            <div class="w-9 h-9 rounded-xl bg-slate-100 group-hover:bg-exec-dark group-hover:text-white flex items-center justify-center transition"><i class="fa-solid fa-arrow-right text-xs"></i></div>
+          </div>
+        </div>
+
+        <div onclick="openProject('spotify')" class="md:col-span-7 bento-card p-4 group cursor-pointer flex flex-col justify-between space-y-4">
+          <div class="h-72 rounded-2xl overflow-hidden bg-slate-100 border border-exec-border relative">
+            <img src="Tableau UAS.jpeg" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" alt="Tableau UAS">
+            <div class="absolute inset-0 bg-slate-900/40 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+              <span class="px-4 py-2 bg-white text-exec-dark text-xs font-semibold rounded-xl shadow-lg flex items-center gap-2">Inspect Case Study <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i></span>
+            </div>
+          </div>
+          <div class="px-2 pb-1 flex items-center justify-between">
+            <div>
+              <span class="text-[10px] font-mono uppercase text-exec-accent font-semibold">Tableau Dashboard</span>
+              <h3 class="font-bold text-lg text-exec-dark group-hover:text-exec-accent transition">Spotify Songlist (1920–2020)</h3>
+            </div>
+            <div class="w-9 h-9 rounded-xl bg-slate-100 group-hover:bg-exec-dark group-hover:text-white flex items-center justify-center transition"><i class="fa-solid fa-arrow-right text-xs"></i></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CREDENTIALS -->
+    <section id="certifications" class="space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 px-1">
+        <div>
+          <p class="text-xs font-mono uppercase tracking-widest text-exec-accent font-semibold">03 / Verified Credentials</p>
+          <h2 class="text-2xl md:text-3xl font-bold tracking-tight text-exec-dark mt-1">Professional Certifications</h2>
+        </div>
+        <span class="text-xs font-mono text-exec-muted">7 Verified Records</span>
+      </div>
+
+      <div id="certifications-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+        <div class="bento-card p-5 flex flex-col justify-between space-y-4">
+          <div class="space-y-1">
+            <span class="text-[10px] font-mono text-exec-muted uppercase">Dicoding Indonesia</span>
+            <h3 class="text-xs font-bold text-exec-dark leading-snug">Belajar Dasar Cloud dan Gen AI di AWS</h3>
+          </div>
+          <button onclick="handleCertAction('url', 'https://www.dicoding.com/certificates/JLX1KLRKGP72')" class="self-start text-xs font-semibold text-exec-accent hover:underline flex items-center gap-1">Verify Credential <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i></button>
+        </div>
+
+        <div class="bento-card p-5 flex flex-col justify-between space-y-4">
+          <div class="space-y-1">
+            <span class="text-[10px] font-mono text-exec-muted uppercase">Dicoding Indonesia</span>
+            <h3 class="text-xs font-bold text-exec-dark leading-snug">Spec-Driven Development dengan Kiro</h3>
+          </div>
+          <button onclick="handleCertAction('url', 'https://www.dicoding.com/certificates/N9ZO04LMYXG5')" class="self-start text-xs font-semibold text-exec-accent hover:underline flex items-center gap-1">Verify Credential <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i></button>
+        </div>
+
+        <div class="bento-card p-5 flex flex-col justify-between space-y-4">
+          <div class="space-y-1">
+            <span class="text-[10px] font-mono text-exec-muted uppercase">Dicoding Indonesia</span>
+            <h3 class="text-xs font-bold text-exec-dark leading-snug">Introduction to Financial Literacy</h3>
+          </div>
+          <button onclick="handleCertAction('url', 'https://www.dicoding.com/certificates/07Z6Q5DWRZQR')" class="self-start text-xs font-semibold text-exec-accent hover:underline flex items-center gap-1">Verify Credential <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i></button>
+        </div>
+
+        <div class="bento-card p-5 flex flex-col justify-between space-y-4">
+          <div class="space-y-1">
+            <span class="text-[10px] font-mono text-exec-muted uppercase">COMPFEST Verification</span>
+            <h3 class="text-xs font-bold text-exec-dark leading-snug">COMPFEST 18</h3>
+          </div>
+          <button onclick="handleCertAction('url', 'https://verify.compfest.id/verify/cf-2026-0be9b970-7788-4a1d-9120-b60a1c0da43b')" class="self-start text-xs font-semibold text-exec-accent hover:underline flex items-center gap-1">Verify Credential <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i></button>
+        </div>
+
+        <div class="bento-card p-5 flex flex-col justify-between space-y-4 relative">
+          <div class="space-y-1">
+            <span class="text-[10px] font-mono text-exec-muted uppercase">AI-Agent & Academic Transcript</span>
+            <h3 class="text-xs font-bold text-exec-dark leading-snug">Hacktiv8 Certificates</h3>
+          </div>
+          <div class="relative self-start">
+            <button onclick="toggleHacktiv8Menu(event)" class="text-xs font-semibold text-exec-accent hover:underline flex items-center gap-1">Select Document <i class="fa-solid fa-chevron-down text-[10px]"></i></button>
+            <div id="hacktiv8-dropdown" class="hidden absolute left-0 mt-2 w-56 bg-white border border-exec-border rounded-xl shadow-xl z-30 p-1.5 space-y-1">
+              <a href="https://students.hacktiv8.com/certificates/09744f51-06f2-42e8-8fde-48d43287d955" target="_blank" class="block px-3 py-2 text-xs text-exec-dark hover:bg-slate-100 hover:text-exec-accent rounded-lg transition"><i class="fa-solid fa-robot me-1.5 text-exec-accent"></i> AI-Agent Certificate</a>
+              <a href="https://students.hacktiv8.com/certificates/e0013a97-b439-4a7c-b5fd-57f32e852fd8" target="_blank" class="block px-3 py-2 text-xs text-exec-dark hover:bg-slate-100 hover:text-exec-accent rounded-lg transition"><i class="fa-solid fa-file-invoice me-1.5 text-exec-accent"></i> Academic Transcript</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="bento-card p-5 flex flex-col justify-between space-y-4">
+          <div class="space-y-1">
+            <span class="text-[10px] font-mono text-exec-muted uppercase">HariSenin.com</span>
+            <h3 class="text-xs font-bold text-exec-dark leading-snug">Bootcamp Data Analytics</h3>
+          </div>
+          <button onclick="handleCertAction('url', 'https://drive.google.com/drive/folders/1rctqk0X0CXPmDQGBzpeeQhFQ9wzya44R?usp=sharing')" class="self-start text-xs font-semibold text-exec-accent hover:underline flex items-center gap-1">Open Drive Folder <i class="fa-solid fa-folder-open text-[10px]"></i></button>
+        </div>
+
+        <div class="bento-card p-5 flex flex-col justify-between space-y-4">
+          <div class="space-y-1">
+            <span class="text-[10px] font-mono text-exec-muted uppercase">Oracle</span>
+            <h3 class="text-xs font-bold text-exec-dark leading-snug">Oracle Cloud Infrastructure (OCI)</h3>
+          </div>
+          <button onclick="handleCertAction('url', 'https://drive.google.com/drive/folders/1PgkPVOnjD1IAU8j3vuX2TBxSXBNu0Q9k?usp=sharing')" class="self-start text-xs font-semibold text-exec-accent hover:underline flex items-center gap-1">Open Drive Folder <i class="fa-solid fa-folder-open text-[10px]"></i></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE & OUTREACH -->
+    <section id="experience" class="space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 px-1">
+        <div>
+          <p class="text-xs font-mono uppercase tracking-widest text-exec-accent font-semibold">04 / Leadership & Impact</p>
+          <h2 class="text-2xl md:text-3xl font-bold tracking-tight text-exec-dark mt-1">Experience & Outreach</h2>
+        </div>
+        <span class="text-xs font-mono text-exec-muted">Campus & Community</span>
+      </div>
+
+      <div class="bento-card p-6 md:p-8 space-y-6">
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-2 border-b border-exec-border pb-5">
+          <div>
+            <span class="text-[10px] font-mono uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-blue-50 text-exec-accent font-semibold">Organizational Experience</span>
+            <h3 class="font-bold text-xl text-exec-dark mt-2">Active Staff — Support Division</h3>
+            <p class="text-xs text-exec-muted">HIMSISFO (Himpunan Mahasiswa Sistem Informasi BINUS)</p>
+          </div>
+          <span class="text-xs font-mono text-exec-dark bg-slate-100 px-3 py-1.5 rounded-xl border border-exec-border">BINUS University</span>
+        </div>
+
+        <p class="text-xs md:text-sm text-exec-muted leading-relaxed">
+          Actively contributed as a Support Division staff member for key organizational events. Responsibilities included creating digital attendance verification links for visitors and coordinating inventory requirements with the equipment division.
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-exec-subtle p-3.5 rounded-2xl border border-exec-border space-y-2.5">
+            <div class="h-48 rounded-xl overflow-hidden border border-exec-border"><img src="ldkka.jpeg" class="w-full h-full object-cover" alt="LDKKA Event"></div>
+            <div class="px-1">
+              <h4 class="font-bold text-xs text-exec-dark">LDKKA Event</h4>
+              <p class="text-[11px] text-exec-muted">Built attendance forms and assisted equipment logistics management.</p>
+            </div>
+          </div>
+
+          <div class="bg-exec-subtle p-3.5 rounded-2xl border border-exec-border space-y-2.5">
+            <div class="h-48 rounded-xl overflow-hidden border border-exec-border"><img src="bpar.jpeg" class="w-full h-full object-cover" alt="Bpar Event"></div>
+            <div class="px-1">
+              <h4 class="font-bold text-xs text-exec-dark">Bpar Anniversary Event</h4>
+              <p class="text-[11px] text-exec-muted">Managed visitor digital check-ins and operational logistics support.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bento-card p-6 md:p-8 space-y-6">
+        <div class="flex items-center justify-between border-b border-exec-border pb-4">
+          <h3 class="font-bold text-lg text-exec-dark">Community Teaching Initiatives</h3>
+          <span class="text-xs font-mono text-exec-muted">Semarang, ID</span>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="bg-exec-subtle p-4 rounded-2xl border border-exec-border flex flex-col justify-between space-y-4">
+            <div>
+              <div class="h-36 rounded-xl overflow-hidden border border-exec-border mb-3"><img src="Sd wesley.jpeg" class="w-full h-full object-cover" alt="TK Wesley"></div>
+              <h4 class="font-bold text-sm text-exec-dark">Teaching Visit at TK Wesley</h4>
+              <p class="text-[11px] text-exec-muted leading-relaxed mt-1">North Semarang. Educational teaching visit engaging with early childhood students.</p>
+            </div>
+            <a href="https://share.google/h2RT76jQoNpFvnHke" target="_blank" class="text-xs font-semibold text-exec-accent hover:underline inline-flex items-center gap-1">Google Maps <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i></a>
+          </div>
+
+          <div class="bg-exec-subtle p-4 rounded-2xl border border-exec-border flex flex-col justify-between space-y-4">
+            <div>
+              <div class="h-36 rounded-xl overflow-hidden border border-exec-border mb-3"><img src="Tanahputih.jpeg" class="w-full h-full object-cover" alt="Tanah Putih"></div>
+              <h4 class="font-bold text-sm text-exec-dark">Tanah Putih Orphanage</h4>
+              <p class="text-[11px] text-exec-muted leading-relaxed mt-1">Candisari, Semarang. Conducted a 1-month continuous teaching program for orphanage children.</p>
+            </div>
+            <a href="https://maps.app.goo.gl/6MfE7RELWrgHjnB47" target="_blank" class="text-xs font-semibold text-exec-accent hover:underline inline-flex items-center gap-1">Google Maps <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i></a>
+          </div>
+
+          <div class="bg-exec-subtle p-4 rounded-2xl border border-exec-border flex flex-col justify-between space-y-4">
+            <div>
+              <div class="h-36 rounded-xl overflow-hidden border border-exec-border mb-3"><img src="panti.jpeg" class="w-full h-full object-cover" alt="Rumah Tahfiz"></div>
+              <h4 class="font-bold text-sm text-exec-dark">Rumah Tahfiz Salsabil</h4>
+              <p class="text-[11px] text-exec-muted leading-relaxed mt-1">Semarang. Social outreach event organizing food package distribution and community support.</p>
+            </div>
+            <a href="https://g.co/kgs/ombxu7j" target="_blank" class="text-xs font-semibold text-exec-accent hover:underline inline-flex items-center gap-1">Google Maps <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="grid grid-cols-1 md:grid-cols-12 gap-4">
+      <iframe name="hidden_iframe" id="hidden_iframe" style="display:none;" onload="if(window.submitted) { alert('Pesan Anda berhasil dikirim ke Google Form!'); document.getElementById('gform').reset(); window.submitted=false; }"></iframe>
+
+      <div class="md:col-span-5 bg-exec-dark text-white rounded-3xl p-8 flex flex-col justify-between space-y-8">
+        <div class="space-y-4">
+          <span class="text-[11px] font-mono uppercase tracking-widest text-sky-400">05 / Connect</span>
+          <h2 class="text-3xl font-bold tracking-tight leading-tight">Get in Touch</h2>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            If you have any inquiries, internship opportunities, or just want to say hi, feel free to send a message! Pesan Anda akan langsung masuk ke database Google Form saya.
+          </p>
+        </div>
+
+        <div class="space-y-5">
+          <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10 flex items-center gap-3 text-xs">
+            <i class="fa-regular fa-envelope text-sky-400"></i>
+            <a href="mailto:christopherjuanmanuel@gmail.com" class="hover:underline truncate">christopherjuanmanuel@gmail.com</a>
+          </div>
+
+          <div>
+            <a href="CV - Christopher Juan Manuel Susanto binus.pdf" download="CV - Christopher Juan Manuel Susanto.pdf" class="w-full py-3 bg-white hover:bg-slate-100 text-exec-dark text-xs font-bold rounded-xl shadow transition flex items-center justify-center gap-2">
+              <i class="fa-solid fa-download"></i> Download CV (PDF)
+            </a>
+          </div>
+
+          <div class="flex items-center gap-3 pt-2">
+            <a href="https://www.instagram.com/j_susanto46/?hl=en" target="_blank" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center text-sm transition"><i class="fa-brands fa-instagram"></i></a>
+            <a href="https://github.com/swankill" target="_blank" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center text-sm transition"><i class="fa-brands fa-github"></i></a>
+            <a href="https://www.linkedin.com/in/juan-susanto-88291a29a/" target="_blank" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center text-sm transition"><i class="fa-brands fa-linkedin"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="md:col-span-7 bento-card p-8">
+        <form id="gform" action="https://docs.google.com/forms/u/0/d/e/1FAIpQLSfaHT1Fk8rnsU3U7mLP9oYd8V4bHLyJmtqPFm49bOAn3D8uuQ/formResponse" method="POST" target="hidden_iframe" onsubmit="window.submitted=true;" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="space-y-1.5">
+              <label class="text-xs font-medium text-exec-dark">First Name</label>
+              <input type="text" name="entry.16096942" required placeholder="John" class="w-full px-3.5 py-2.5 bg-exec-subtle border border-exec-border rounded-xl focus:outline-none focus:border-exec-accent text-xs">
+            </div>
+            <div class="space-y-1.5">
+              <label class="text-xs font-medium text-exec-dark">Last Name</label>
+              <input type="text" name="entry.948947833" placeholder="Doe" class="w-full px-3.5 py-2.5 bg-exec-subtle border border-exec-border rounded-xl focus:outline-none focus:border-exec-accent text-xs">
+            </div>
+          </div>
+
+          <div class="space-y-1.5">
+            <label class="text-xs font-medium text-exec-dark">Email *</label>
+            <input type="email" name="entry.1110719081" required placeholder="name@company.com" class="w-full px-3.5 py-2.5 bg-exec-subtle border border-exec-border rounded-xl focus:outline-none focus:border-exec-accent text-xs">
+          </div>
+
+          <div class="space-y-1.5">
+            <label class="text-xs font-medium text-exec-dark">Message</label>
+            <textarea name="entry.1728252742" rows="5" required placeholder="Write your message here..." class="w-full px-3.5 py-2.5 bg-exec-subtle border border-exec-border rounded-xl focus:outline-none focus:border-exec-accent text-xs resize-none"></textarea>
+          </div>
+
+          <div class="flex justify-end pt-2">
+            <button type="submit" class="px-7 py-3 bg-exec-dark hover:bg-exec-accent text-white text-xs font-semibold rounded-xl shadow-sm transition flex items-center gap-2">
+              Send Message <i class="fa-solid fa-paper-plane text-[10px]"></i>
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <footer class="pt-4 pb-8 text-center text-xs text-exec-muted font-mono">
+      © 2026 Christopher Juan Manuel Susanto. Built with Clean Bento Architecture.
+    </footer>
+  </main>
+
+  <!-- ================= PROJECT DETAIL SUB-PAGE VIEW ================= -->
+  <div id="project-detail-view" class="hidden max-w-5xl mx-auto px-4 sm:px-6 py-8 space-y-6">
+    <div>
+      <button onclick="backToHome()" class="inline-flex items-center gap-2 text-xs font-semibold text-exec-dark hover:text-exec-accent bg-white px-4 py-2.5 rounded-xl border border-exec-border shadow-sm transition">
+        <i class="fa-solid fa-arrow-left"></i> Kembali ke Beranda
+      </button>
+    </div>
+
+    <div class="bento-card p-6 md:p-10 space-y-8">
+      <div class="space-y-3 border-b border-exec-border pb-6">
+        <span id="detail-category" class="text-[11px] font-mono uppercase tracking-wider text-exec-accent bg-blue-50 border border-blue-100 px-3 py-1 rounded-lg font-semibold">Kategori</span>
+        <h1 id="detail-title" class="text-3xl md:text-4xl font-extrabold tracking-tight text-exec-dark">Judul Project</h1>
+        <p id="detail-subtitle" class="text-exec-muted text-sm leading-relaxed">Ringkasan singkat project...</p>
+      </div>
+
+      <div class="rounded-2xl overflow-hidden border border-exec-border bg-slate-100 h-[320px] md:h-[440px]">
+        <img id="detail-img" src="" class="w-full h-full object-cover" alt="Project Banner">
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-6 pt-2">
+        <div class="md:col-span-7 bg-exec-subtle p-6 rounded-2xl border border-exec-border space-y-3">
+          <h2 class="text-base font-bold text-exec-dark">Tentang Project Ini</h2>
+          <p id="detail-description" class="text-xs md:text-sm text-exec-muted leading-relaxed"></p>
+        </div>
+
+        <div class="md:col-span-5 bg-exec-subtle p-6 rounded-2xl border border-exec-border flex flex-col justify-between space-y-5">
+          <div class="space-y-3">
+            <h3 class="text-xs font-mono uppercase tracking-wider text-exec-accent font-bold">
+              <i class="fa-solid fa-user-gear me-1"></i> Kontribusi & Peran Saya
+            </h3>
+            <ul id="detail-tasks" class="space-y-2.5 text-xs text-exec-dark leading-relaxed"></ul>
+          </div>
+          <div class="pt-4 border-t border-exec-border">
+            <a id="detail-link" href="#" target="_blank" class="w-full py-3 bg-exec-dark hover:bg-exec-accent text-white text-xs font-semibold rounded-xl flex items-center justify-center gap-2 transition">
+              Lihat Project Asli <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Image Modal Popup -->
+  <div id="image-modal" class="fixed inset-0 z-50 hidden bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-exec-border max-w-xl w-full p-5 relative space-y-3 shadow-2xl">
+      <button onclick="closeImageModal()" class="absolute top-4 right-4 text-slate-400 hover:text-exec-dark"><i class="fa-solid fa-xmark"></i></button>
+      <h3 id="modal-title" class="text-xs font-bold font-mono uppercase text-exec-dark">Certificate View</h3>
+      <div class="bg-slate-100 rounded-xl border border-exec-border overflow-hidden max-h-[65vh] flex items-center justify-center">
+        <img id="modal-image" src="" alt="Certificate" class="max-h-[60vh] w-auto object-contain">
+      </div>
+    </div>
+  </div>
+
+  <!-- Secret Admin Modal -->
+  <div id="admin-modal" class="fixed inset-0 z-50 hidden bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-exec-border max-w-sm w-full p-6 relative space-y-4 shadow-2xl">
+      <button onclick="closeAdminModal()" class="absolute top-4 right-4 text-slate-400 hover:text-exec-dark"><i class="fa-solid fa-xmark"></i></button>
+      <h3 class="text-sm font-bold text-exec-dark">Executive Admin Panel</h3>
+      
+      <div id="admin-auth-step" class="space-y-3">
+        <input type="password" id="admin-passcode" placeholder="Enter Passcode" class="w-full px-3.5 py-2.5 bg-exec-subtle border border-exec-border rounded-xl text-xs">
+        <button onclick="verifyAdmin()" class="w-full py-2.5 bg-exec-dark hover:bg-exec-accent text-white rounded-xl text-xs font-semibold transition">Unlock</button>
+      </div>
+
+      <div id="admin-content-step" class="hidden space-y-4">
+        <div class="space-y-2">
+          <label class="text-[10px] font-mono text-exec-muted uppercase">Add Current Activity</label>
+          <input type="text" id="new-currently-input" placeholder="Activity..." class="w-full px-3 py-2 bg-exec-subtle border border-exec-border rounded-xl text-xs">
+          <button onclick="addCurrentlyItem()" class="w-full py-2 bg-emerald-600 text-white rounded-xl text-xs font-semibold">Add Activity</button>
+        </div>
+
+        <div class="space-y-2 border-t border-exec-border pt-3">
+          <label class="text-[10px] font-mono text-exec-muted uppercase">Add Certificate</label>
+          <input type="text" id="cert-title-input" placeholder="Title" class="w-full px-3 py-2 bg-exec-subtle border border-exec-border rounded-xl text-xs">
+          <input type="text" id="cert-issuer-input" placeholder="Issuer" class="w-full px-3 py-2 bg-exec-subtle border border-exec-border rounded-xl text-xs">
+          <input type="text" id="cert-target-input" placeholder="URL or Image" class="w-full px-3 py-2 bg-exec-subtle border border-exec-border rounded-xl text-xs">
+          <select id="cert-type-input" class="w-full px-3 py-2 bg-exec-subtle border border-exec-border rounded-xl text-xs">
+            <option value="url">External Link</option>
+            <option value="image">Image Lightbox</option>
+          </select>
+          <button onclick="addNewCertItem()" class="w-full py-2 bg-exec-dark text-white rounded-xl text-xs font-semibold">Save Certificate</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function updateClock() {
+      const options = { timeZone: 'Asia/Jakarta', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false };
+      document.getElementById('wib-clock').innerText = 'WIB ' + new Intl.DateTimeFormat([], options).format(new Date());
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    function scrollToSection(sectionId) {
+      backToHome(false);
+      const target = document.getElementById(sectionId);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        updateActiveNav(sectionId);
+      }
+    }
+
+    function updateActiveNav(activeId) {
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        if (btn.dataset.target === activeId) {
+          btn.classList.add('bg-slate-100', 'text-exec-dark', 'font-semibold');
+        } else {
+          btn.classList.remove('bg-slate-100', 'text-exec-dark', 'font-semibold');
+        }
+      });
+    }
+
+    window.addEventListener('scroll', () => {
+      const sections = ['about', 'skills', 'projects', 'certifications', 'experience', 'contact'];
+      let current = 'about';
+      sections.forEach(id => {
+        const el = document.getElementById(id);
+        if (el && window.scrollY >= el.offsetTop - 160) {
+          current = id;
+        }
+      });
+      updateActiveNav(current);
+    });
+
+    const projectsData = {
+      tokopedia: {
+        title: "Tokopedia Data Analysis",
+        category: "Documentation & System Design",
+        subtitle: "Analisis data transaksi serta perancangan antarmuka dan basis data.",
+        image: "tokopedia.jpeg",
+        description: "Project analisis marketplace Tokopedia yang mencakup pengolahan data perilaku belanja konsumen sekaligus perancangan arsitektur sistem dan antarmuka pengguna untuk mendukung fungsionalitas platform secara menyeluruh.",
+        tasks: [
+          "Membuat dan merancang desain UI/UX platform.",
+          "Ikut berpartisipasi aktif dalam perancangan Entity Relationship Diagram (ERD) sistem.",
+          "Menyusun dokumentasi analisis dan laporan temuan bisnis."
+        ],
+        link: "https://docs.google.com/document/d/1thC8zbln5zoRl_JoUXnaqmfYYPAnm7vTIvwO0rERN-A/edit?usp=sharing"
+      },
+      enther: {
+        title: "Enther UI/UX Design",
+        category: "Figma Prototype",
+        subtitle: "Aplikasi pembelian panel surya & pemantauan penggunaan baterai.",
+        image: "Enther.jpeg",
+        description: "Enther adalah aplikasi inovatif untuk pembelian panel surya serta pemantauan kondisi panel surya yang sudah dibeli secara real-time berdasarkan tingkat penggunaan energi harian dan pemantauan status baterai.",
+        tasks: [
+          "Merancang dan membuat keseluruhan UI/UX untuk halaman Sign In dan Login.",
+          "Menyusun alur autentikasi pengguna yang aman dan ramah pengguna.",
+          "Mendesain komponen antarmuka yang bersih dan intuitif."
+        ],
+        link: "https://www.figma.com/design/S9xWe6jUplgmItNo3eOZl3/Enther?node-id=0-1&t=GyrQ5pJBP9eEg5mo-1"
+      },
+      starwave: {
+        title: "Starwave Interface",
+        category: "Figma Prototype",
+        subtitle: "Platform e-commerce jual beli merchandise K-pop & artis.",
+        image: "Starwave.jpeg",
+        description: "Starwave adalah platform digital khusus untuk jual beli merchandise K-pop dan berbagai artis idola, dirancang untuk memberikan pengalaman belanja online yang interaktif dan menarik bagi para penggemar.",
+        tasks: [
+          "Bertanggung jawab penuh dalam membuat keseluruhan desain UI/UX dari awal hingga akhir.",
+          "Membuat wireframe, high-fidelity design, dan interaktif prototype di Figma.",
+          "Mengoptimalkan pengalaman pengguna (UX) khusus kategori e-commerce merchandise artis."
+        ],
+        link: "https://www.figma.com/design/WPaVxUPYJr51uGEbd6tIx0/Star-wave?node-id=0-1&t=V6Gd10dtNOoiWdJs-1"
+      },
+      spotify: {
+        title: "Spotify Songlist (1920–2020)",
+        category: "Tableau Dashboard & Analysis",
+        subtitle: "Visualisasi interaktif chart musik dan analisis tren lintas dekade.",
+        image: "Tableau UAS.jpeg",
+        description: "Dashboard analitik interaktif yang merangkum sejarah evolusi lagu-lagu di Spotify dari tahun 1920 hingga 2020, menampilkan pergeseran tren genre, popularitas, dan karakteristik audio lagu secara komprehensif.",
+        tasks: [
+          "Mengerjakan keseluruhan proses pengolahan data dan analisis secara mandiri.",
+          "Membuat seluruh chart dan visualisasi data interaktif di Tableau.",
+          "Menyusun dan menyajikan insight tren musik lintas dekade secara kronologis."
+        ],
+        link: "https://public.tableau.com/views/UASprojectDataVisualizationJuan2802507045/Dashboard1?:language=en-GB&publish=yes&:sid=&:redirect=auth&:display_count=n&:origin=viz_share_link"
+      }
+    };
+
+    function openProject(projectId) {
+      const proj = projectsData[projectId];
+      if (!proj) return;
+      document.getElementById('detail-category').innerText = proj.category;
+      document.getElementById('detail-title').innerText = proj.title;
+      document.getElementById('detail-subtitle').innerText = proj.subtitle;
+      document.getElementById('detail-img').src = proj.image;
+      document.getElementById('detail-description').innerText = proj.description;
+      document.getElementById('detail-link').href = proj.link;
+
+      const taskList = document.getElementById('detail-tasks');
+      taskList.innerHTML = '';
+      proj.tasks.forEach(task => {
+        const li = document.createElement('li');
+        li.className = "flex items-start gap-2.5";
+        li.innerHTML = `<i class="fa-solid fa-circle-check text-exec-accent mt-0.5"></i> <span>${task}</span>`;
+        taskList.appendChild(li);
+      });
+
+      document.getElementById('home-view').classList.add('hidden');
+      document.getElementById('project-detail-view').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function backToHome(scrollTop = true) {
+      document.getElementById('project-detail-view').classList.add('hidden');
+      document.getElementById('home-view').classList.remove('hidden');
+      if (scrollTop) window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleHacktiv8Menu(event) {
+      event.stopPropagation();
+      document.getElementById('hacktiv8-dropdown').classList.toggle('hidden');
+    }
+
+    function closeAllDropdowns() {
+      const dropdown = document.getElementById('hacktiv8-dropdown');
+      if (dropdown && !dropdown.classList.contains('hidden')) dropdown.classList.add('hidden');
+    }
+
+    function handleCertAction(type, target) {
+      if (type === 'url') window.open(target, '_blank');
+      else if (type === 'image') {
+        document.getElementById('modal-image').src = target;
+        document.getElementById('image-modal').classList.remove('hidden');
+      }
+    }
+
+    function closeImageModal() { document.getElementById('image-modal').classList.add('hidden'); }
+    function openAdminModal() { document.getElementById('admin-modal').classList.remove('hidden'); }
+    function closeAdminModal() {
+      document.getElementById('admin-modal').classList.add('hidden');
+      document.getElementById('admin-auth-step').classList.remove('hidden');
+      document.getElementById('admin-content-step').classList.add('hidden');
+      document.getElementById('admin-passcode').value = '';
+    }
+
+    function verifyAdmin() {
+      const pass = document.getElementById('admin-passcode').value;
+      if (pass === 'admin123' || pass === 'juan2026') {
+        document.getElementById('admin-auth-step').classList.add('hidden');
+        document.getElementById('admin-content-step').classList.remove('hidden');
+      } else {
+        alert('Incorrect Passcode');
+      }
+    }
+
+    function addCurrentlyItem() {
+      const input = document.getElementById('new-currently-input');
+      const val = input.value.trim();
+      if (!val) return;
+      const list = document.getElementById('currently-list');
+      const count = list.children.length + 1;
+      const card = document.createElement('div');
+      card.className = "bg-exec-subtle p-5 rounded-2xl border border-exec-border flex items-start gap-4";
+      card.innerHTML = `<div class="w-10 h-10 rounded-xl bg-blue-50 text-exec-accent border border-blue-100 flex items-center justify-center font-mono text-xs font-bold flex-shrink-0">0${count}</div><div class="space-y-1"><span class="text-[10px] font-mono uppercase tracking-wider text-exec-accent font-semibold">Update</span><p class="text-xs text-exec-dark leading-relaxed">${val}</p></div>`;
+      list.appendChild(card);
+      input.value = '';
+      alert('Activity added successfully!');
+    }
+
+    function addNewCertItem() {
+      const title = document.getElementById('cert-title-input').value.trim();
+      const issuer = document.getElementById('cert-issuer-input').value.trim();
+      const target = document.getElementById('cert-target-input').value.trim();
+      const type = document.getElementById('cert-type-input').value;
+      if (!title || !issuer || !target) return alert('Please fill in all certificate fields.');
+      const container = document.getElementById('certifications-container');
+      const item = document.createElement('div');
+      item.className = "bento-card p-5 flex flex-col justify-between space-y-4";
+      item.innerHTML = `<div class="space-y-1"><span class="text-[10px] font-mono text-exec-muted uppercase">${issuer}</span><h3 class="text-xs font-bold text-exec-dark leading-snug">${title}</h3></div><button onclick="handleCertAction('${type}', '${target}')" class="self-start text-xs font-semibold text-exec-accent hover:underline flex items-center gap-1">${type === 'url' ? 'Verify Credential' : 'View Certificate'} <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i></button>`;
+      container.appendChild(item);
+      document.getElementById('cert-title-input').value = '';
+      document.getElementById('cert-issuer-input').value = '';
+      document.getElementById('cert-target-input').value = '';
+      alert('Certificate added successfully!');
+    }
+  </script>
+</body>
+</html>
