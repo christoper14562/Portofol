@@ -65,18 +65,13 @@
   <!-- ================= MAIN HOME VIEW ================= -->
   <main id="home-view" class="max-w-6xl mx-auto px-6 space-y-24 py-12">
     
-    <!-- Hero Section -->
+    <!-- Hero Section (Disesuaikan dengan teks referensi & nama lengkap) -->
     <section id="about" class="relative pt-6 pb-12 border-b border-warm-dark/10">
       <div class="grid grid-cols-1 md:grid-cols-12 gap-10 items-center">
         <!-- Foto Profil di Kiri -->
         <div class="md:col-span-5 flex justify-center md:justify-start">
           <div class="w-full max-w-sm h-[420px] rounded-2xl overflow-hidden shadow-2xl relative bg-warm-card border border-warm-dark/10">
-            <img
-              src="assets/profile2.jpeg"
-              onerror="this.onerror=null; this.src='https://placehold.co/600x800/F0EBE1/A0431D?text=Profile+Photo';"
-              class="w-full h-full object-cover"
-              alt="Profile Photo"
-            >
+            <img src="assets/profile2.jpeg" class="w-full h-full object-cover" alt="Profile Photo">
           </div>
         </div>
 
@@ -90,4 +85,698 @@
           </p>
           <div class="pt-2 flex items-center gap-4 text-xs font-semibold text-warm-dark">
             <a href="#skills" class="hover:text-warm-accent transition flex items-center gap-1">
-              About me
+              About me <i class="fa-solid fa-arrow-down text-[10px]"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Nama Lengkap Terbentang di Bawahnya -->
+      <div class="mt-12 pt-6 border-t border-warm-dark/10 flex flex-col md:flex-row justify-between items-start md:items-end gap-4">
+        <h2 class="text-3xl md:text-5xl font-serif text-warm-dark font-bold tracking-tight">
+          Christopher Juan Manuel Susanto
+        </h2>
+        <a href="#projects" class="text-xs uppercase tracking-widest text-warm-muted hover:text-warm-accent transition flex items-center gap-1 font-mono">
+          Scroll to see more <i class="fa-solid fa-arrow-down text-[10px]"></i>
+        </a>
+      </div>
+
+      <!-- Currently Focused On Bar -->
+      <div class="mt-12 pt-8 border-t border-warm-dark/10 space-y-3">
+        <div class="flex items-center justify-between">
+          <span class="text-xs uppercase tracking-widest font-bold text-warm-accent">Currently Focused On</span>
+          <span class="text-xs text-warm-muted"><i class="fa-solid fa-arrow-right-long me-1"></i> Swipe to explore</span>
+        </div>
+        <div id="currently-list" class="flex gap-4 overflow-x-auto no-scrollbar py-2">
+          
+          <div class="min-w-[280px] md:min-w-[320px] bg-white p-5 rounded-xl border border-warm-dark/10 shadow-sm flex flex-col justify-between space-y-3 flex-shrink-0">
+            <span class="text-[10px] font-mono text-warm-accent uppercase tracking-wider">01 / Hackathon</span>
+            <p class="text-xs text-warm-dark font-medium leading-relaxed">Participating in the <strong>Hackathon IBM</strong>, building AI-driven data intelligence solutions and intelligent agent workflows.</p>
+          </div>
+
+          <div class="min-w-[280px] md:min-w-[320px] bg-white p-5 rounded-xl border border-warm-dark/10 shadow-sm flex flex-col justify-between space-y-3 flex-shrink-0">
+            <span class="text-[10px] font-mono text-warm-accent uppercase tracking-wider">02 / Bootcamp</span>
+            <p class="text-xs text-warm-dark font-medium leading-relaxed">Enrolled in the <strong>Udemy Data Analytics Camp</strong>, sharpening skills in advanced Power BI, Tableau, and complex SQL data modeling.</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="space-y-8">
+      <div class="text-center space-y-2">
+        <p class="text-xs uppercase tracking-widest text-warm-accent font-semibold">Technical Core</p>
+        <h2 class="text-3xl font-serif text-warm-dark">Skills & Capabilities</h2>
+        <p class="text-xs text-warm-muted max-w-md mx-auto">Tools and frameworks used for building data analytics and AI workflows.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bg-warm-dark text-white rounded-2xl p-6 shadow-xl space-y-6 flex flex-col justify-between">
+          <div class="space-y-4">
+            <div class="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center text-xl text-amber-400">
+              <i class="fa-solid fa-chart-pie"></i>
+            </div>
+            <h3 class="text-lg font-serif">Business Intelligence</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">Power BI, Tableau, and Looker Studio for building executive dashboards and data visualizations.</p>
+          </div>
+          <div class="pt-4 border-t border-white/10 flex justify-between items-center text-xs text-warm-accent">
+            <span>Analytics & Reporting</span>
+            <i class="fa-solid fa-check"></i>
+          </div>
+        </div>
+
+        <div class="bg-warm-dark text-white rounded-2xl p-6 shadow-xl space-y-6 flex flex-col justify-between">
+          <div class="space-y-4">
+            <div class="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center text-xl text-emerald-400">
+              <i class="fa-solid fa-database"></i>
+            </div>
+            <h3 class="text-lg font-serif">Database Systems</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">Oracle Architecture, SQL Language, and Advanced Excel for complex relational data querying.</p>
+          </div>
+          <div class="pt-4 border-t border-white/10 flex justify-between items-center text-xs text-warm-accent">
+            <span>Data Modeling</span>
+            <i class="fa-solid fa-check"></i>
+          </div>
+        </div>
+
+        <div class="bg-warm-dark text-white rounded-2xl p-6 shadow-xl space-y-6 flex flex-col justify-between">
+          <div class="space-y-4">
+            <div class="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center text-xl text-sky-400">
+              <i class="fa-solid fa-robot"></i>
+            </div>
+            <h3 class="text-lg font-serif">AI Agents & Workflows</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">Langflow, IBM Bob, and Google Workspace integrations for automated intelligence workflows.</p>
+          </div>
+          <div class="pt-4 border-t border-white/10 flex justify-between items-center text-xs text-warm-accent">
+            <span>AI Automation</span>
+            <i class="fa-solid fa-check"></i>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section (Clickable to Details) -->
+    <section id="projects" class="space-y-8">
+      <div class="text-center space-y-2">
+        <p class="text-xs uppercase tracking-widest text-warm-accent font-semibold">• Projects</p>
+        <h2 class="text-3xl md:text-4xl font-serif text-warm-dark max-w-xl mx-auto">
+          Projects that deliver more than design, strategy, and impact.
+        </h2>
+        <p class="text-xs text-warm-muted">Klik salah satu project untuk melihat detail penjelasan & kontribusi peran saya.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 pt-4">
+        
+        <!-- Project 1: Tokopedia -->
+        <div onclick="openProject('tokopedia')" class="group space-y-3 cursor-pointer">
+          <div class="h-80 rounded-2xl overflow-hidden bg-warm-card border border-warm-dark/10 relative shadow-md">
+            <img src="tokopedia.jpeg" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" alt="Tokopedia Analysis">
+            <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+              <span class="px-5 py-2.5 bg-warm-accent text-white text-xs font-semibold rounded-full shadow-lg">View Details <i class="fa-solid fa-arrow-right ms-1"></i></span>
+            </div>
+          </div>
+          <div class="flex justify-between items-baseline pt-1">
+            <h3 class="font-serif font-bold text-lg text-warm-dark group-hover:text-warm-accent transition">Tokopedia Data Analysis</h3>
+            <span class="text-xs text-warm-muted font-mono">Documentation</span>
+          </div>
+        </div>
+
+        <!-- Project 2: Enther -->
+        <div onclick="openProject('enther')" class="group space-y-3 cursor-pointer">
+          <div class="h-80 rounded-2xl overflow-hidden bg-warm-card border border-warm-dark/10 relative shadow-md">
+            <img src="Enther.jpeg" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" alt="Enther UI/UX">
+            <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+              <span class="px-5 py-2.5 bg-warm-accent text-white text-xs font-semibold rounded-full shadow-lg">View Details <i class="fa-solid fa-arrow-right ms-1"></i></span>
+            </div>
+          </div>
+          <div class="flex justify-between items-baseline pt-1">
+            <h3 class="font-serif font-bold text-lg text-warm-dark group-hover:text-warm-accent transition">Enther UI/UX Design</h3>
+            <span class="text-xs text-warm-muted font-mono">Figma Prototype</span>
+          </div>
+        </div>
+
+        <!-- Project 3: Starwave -->
+        <div onclick="openProject('starwave')" class="group space-y-3 cursor-pointer">
+          <div class="h-80 rounded-2xl overflow-hidden bg-warm-card border border-warm-dark/10 relative shadow-md">
+            <img src="Starwave.jpeg" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" alt="Starwave">
+            <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+              <span class="px-5 py-2.5 bg-warm-accent text-white text-xs font-semibold rounded-full shadow-lg">View Details <i class="fa-solid fa-arrow-right ms-1"></i></span>
+            </div>
+          </div>
+          <div class="flex justify-between items-baseline pt-1">
+            <h3 class="font-serif font-bold text-lg text-warm-dark group-hover:text-warm-accent transition">Starwave Interface</h3>
+            <span class="text-xs text-warm-muted font-mono">Figma Prototype</span>
+          </div>
+        </div>
+
+        <!-- Project 4: Spotify -->
+        <div onclick="openProject('spotify')" class="group space-y-3 cursor-pointer">
+          <div class="h-80 rounded-2xl overflow-hidden bg-warm-card border border-warm-dark/10 relative shadow-md">
+            <img src="Tableau UAS.jpeg" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" alt="Tableau UAS">
+            <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+              <span class="px-5 py-2.5 bg-warm-accent text-white text-xs font-semibold rounded-full shadow-lg">View Details <i class="fa-solid fa-arrow-right ms-1"></i></span>
+            </div>
+          </div>
+          <div class="flex justify-between items-baseline pt-1">
+            <h3 class="font-serif font-bold text-lg text-warm-dark group-hover:text-warm-accent transition">Spotify Songlist (1920–2020)</h3>
+            <span class="text-xs text-warm-muted font-mono">Tableau Dashboard</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Professional Certifications -->
+    <section class="space-y-6">
+      <div class="text-center space-y-2">
+        <p class="text-xs uppercase tracking-widest text-warm-accent font-semibold">• Credentials</p>
+        <h2 class="text-3xl font-serif text-warm-dark">Professional Certifications</h2>
+      </div>
+
+      <div id="certifications-container" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        
+        <div class="bg-white p-4 rounded-xl border border-warm-dark/10 flex items-center justify-between shadow-sm">
+          <div>
+            <h3 class="text-xs font-bold text-warm-dark">Belajar Dasar Cloud dan Gen AI di AWS</h3>
+            <p class="text-[10px] text-warm-muted">Dicoding Indonesia</p>
+          </div>
+          <button onclick="handleCertAction('url', 'https://www.dicoding.com/certificates/JLX1KLRKGP72')" class="text-xs font-semibold text-warm-accent hover:underline">Verify <i class="fa-solid fa-arrow-up-right-from-square text-[10px] ms-1"></i></button>
+        </div>
+
+        <div class="bg-white p-4 rounded-xl border border-warm-dark/10 flex items-center justify-between shadow-sm">
+          <div>
+            <h3 class="text-xs font-bold text-warm-dark">Spec-Driven Development dengan Kiro</h3>
+            <p class="text-[10px] text-warm-muted">Dicoding Indonesia</p>
+          </div>
+          <button onclick="handleCertAction('url', 'https://www.dicoding.com/certificates/N9ZO04LMYXG5')" class="text-xs font-semibold text-warm-accent hover:underline">Verify <i class="fa-solid fa-arrow-up-right-from-square text-[10px] ms-1"></i></button>
+        </div>
+
+        <div class="bg-white p-4 rounded-xl border border-warm-dark/10 flex items-center justify-between shadow-sm">
+          <div>
+            <h3 class="text-xs font-bold text-warm-dark">Introduction to Financial Literacy</h3>
+            <p class="text-[10px] text-warm-muted">Dicoding Indonesia</p>
+          </div>
+          <button onclick="handleCertAction('url', 'https://www.dicoding.com/certificates/07Z6Q5DWRZQR')" class="text-xs font-semibold text-warm-accent hover:underline">Verify <i class="fa-solid fa-arrow-up-right-from-square text-[10px] ms-1"></i></button>
+        </div>
+
+        <div class="bg-white p-4 rounded-xl border border-warm-dark/10 flex items-center justify-between shadow-sm">
+          <div>
+            <h3 class="text-xs font-bold text-warm-dark">COMPFEST 18</h3>
+            <p class="text-[10px] text-warm-muted">COMPFEST Verification</p>
+          </div>
+          <button onclick="handleCertAction('url', 'https://verify.compfest.id/verify/cf-2026-0be9b970-7788-4a1d-9120-b60a1c0da43b')" class="text-xs font-semibold text-warm-accent hover:underline">Verify <i class="fa-solid fa-arrow-up-right-from-square text-[10px] ms-1"></i></button>
+        </div>
+
+        <!-- Hacktiv8 Dropdown -->
+        <div class="bg-white p-4 rounded-xl border border-warm-dark/10 flex items-center justify-between shadow-sm relative">
+          <div>
+            <h3 class="text-xs font-bold text-warm-dark">Hacktiv8 Certificates</h3>
+            <p class="text-[10px] text-warm-muted">AI-Agent & Academic Transcript</p>
+          </div>
+          
+          <div class="relative">
+            <button onclick="toggleHacktiv8Menu(event)" class="text-xs font-semibold text-warm-accent hover:underline flex items-center gap-1">
+              Verify Links <i class="fa-solid fa-chevron-down text-[10px]"></i>
+            </button>
+
+            <!-- Pop-up Dropdown Mini -->
+            <div id="hacktiv8-dropdown" class="hidden absolute right-0 mt-2 w-56 bg-white border border-warm-dark/15 rounded-xl shadow-xl z-30 p-2 space-y-1">
+              <a href="https://students.hacktiv8.com/certificates/09744f51-06f2-42e8-8fde-48d43287d955" target="_blank" class="block px-3 py-2 text-xs text-warm-dark hover:bg-warm-card hover:text-warm-accent rounded-lg transition">
+                <i class="fa-solid fa-robot me-1.5 text-warm-accent"></i> AI-Agent Certificate
+              </a>
+              <a href="https://students.hacktiv8.com/certificates/e0013a97-b439-4a7c-b5fd-57f32e852fd8" target="_blank" class="block px-3 py-2 text-xs text-warm-dark hover:bg-warm-card hover:text-warm-accent rounded-lg transition">
+                <i class="fa-solid fa-file-invoice me-1.5 text-warm-accent"></i> Academic Transcript
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white p-4 rounded-xl border border-warm-dark/10 flex items-center justify-between shadow-sm">
+          <div>
+            <h3 class="text-xs font-bold text-warm-dark">Bootcamp Data Analytics</h3>
+            <p class="text-[10px] text-warm-muted">HariSenin.com</p>
+          </div>
+          <button onclick="handleCertAction('url', 'https://drive.google.com/drive/folders/1rctqk0X0CXPmDQGBzpeeQhFQ9wzya44R?usp=sharing')" class="text-xs font-semibold text-warm-accent hover:underline">Drive Link <i class="fa-solid fa-folder-open text-[10px] ms-1"></i></button>
+        </div>
+
+        <div class="bg-white p-4 rounded-xl border border-warm-dark/10 flex items-center justify-between shadow-sm">
+          <div>
+            <h3 class="text-xs font-bold text-warm-dark">Oracle Cloud Infrastructure (OCI)</h3>
+            <p class="text-[10px] text-warm-muted">Oracle</p>
+          </div>
+          <button onclick="handleCertAction('url', 'https://drive.google.com/drive/folders/1PgkPVOnjD1IAU8j3vuX2TBxSXBNu0Q9k?usp=sharing')" class="text-xs font-semibold text-warm-accent hover:underline">Drive Link <i class="fa-solid fa-folder-open text-[10px] ms-1"></i></button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="space-y-8">
+      <div class="text-center space-y-2">
+        <p class="text-xs uppercase tracking-widest text-warm-accent font-semibold">• Timeline</p>
+        <h2 class="text-3xl font-serif text-warm-dark">Experience & Outreach</h2>
+      </div>
+
+      <!-- HIMSISFO -->
+      <div class="bg-white p-8 rounded-2xl border border-warm-dark/10 space-y-6 shadow-sm">
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-center border-b border-warm-dark/10 pb-4">
+          <div>
+            <h3 class="font-serif font-bold text-xl text-warm-dark">Active Staff — Support Division</h3>
+            <p class="text-xs text-warm-accent">HIMSISFO (Himpunan Mahasiswa Sistem Informasi BINUS)</p>
+          </div>
+          <span class="text-xs font-mono text-warm-muted mt-2 md:mt-0">Organizational Experience</span>
+        </div>
+        <p class="text-xs text-warm-dark leading-relaxed">
+          Actively contributed as a Support Division staff member for key organizational events. Responsibilities included creating digital attendance verification links for visitors and coordinating inventory requirements with the equipment division.
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="space-y-2">
+            <div class="h-48 rounded-xl overflow-hidden border border-warm-dark/10">
+              <img src="ldkka.jpeg" class="w-full h-full object-cover" alt="LDKKA Event">
+            </div>
+            <h4 class="font-serif font-bold text-xs text-warm-dark">LDKKA Event</h4>
+            <p class="text-[11px] text-warm-muted">Built attendance forms and assisted equipment logistics management.</p>
+          </div>
+          <div class="space-y-2">
+            <div class="h-48 rounded-xl overflow-hidden border border-warm-dark/10">
+              <img src="bpar.jpeg" class="w-full h-full object-cover" alt="Bpar Event">
+            </div>
+            <h4 class="font-serif font-bold text-xs text-warm-dark">Bpar Anniversary Event</h4>
+            <p class="text-[11px] text-warm-muted">Managed visitor digital check-ins and operational logistics support.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Outreach Program -->
+      <div class="bg-white p-8 rounded-2xl border border-warm-dark/10 space-y-6 shadow-sm">
+        <h3 class="font-serif font-bold text-xl text-warm-dark border-b border-warm-dark/10 pb-4">Community Teaching Initiatives</h3>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="space-y-3 flex flex-col justify-between">
+            <div>
+              <div class="h-36 rounded-xl overflow-hidden border border-warm-dark/10 mb-2">
+                <img src="Sd wesley.jpeg" class="w-full h-full object-cover" alt="TK Wesley">
+              </div>
+              <h4 class="font-serif font-bold text-sm text-warm-dark">Teaching Visit at TK Wesley</h4>
+              <p class="text-[11px] text-warm-muted leading-relaxed">North Semarang. Educational teaching visit engage with early childhood students.</p>
+            </div>
+            <a href="https://share.google/h2RT76jQoNpFvnHke" target="_blank" class="text-xs font-semibold text-warm-accent hover:underline">
+              Google Maps Location <i class="fa-solid fa-arrow-up-right-from-square text-[10px] ms-1"></i>
+            </a>
+          </div>
+
+          <div class="space-y-3 flex flex-col justify-between">
+            <div>
+              <div class="h-36 rounded-xl overflow-hidden border border-warm-dark/10 mb-2">
+                <img src="Tanahputih.jpeg" class="w-full h-full object-cover" alt="Tanah Putih">
+              </div>
+              <h4 class="font-serif font-bold text-sm text-warm-dark">Tanah Putih Orphanage</h4>
+              <p class="text-[11px] text-warm-muted leading-relaxed">Candisari, Semarang. Conducted a 1-month continuous teaching program for orphanage children.</p>
+            </div>
+            <a href="https://maps.app.goo.gl/6MfE7RELWrgHjnB47" target="_blank" class="text-xs font-semibold text-warm-accent hover:underline">
+              Google Maps Location <i class="fa-solid fa-arrow-up-right-from-square text-[10px] ms-1"></i>
+            </a>
+          </div>
+
+          <div class="space-y-3 flex flex-col justify-between">
+            <div>
+              <div class="h-36 rounded-xl overflow-hidden border border-warm-dark/10 mb-2">
+                <img src="panti.jpeg" class="w-full h-full object-cover" alt="Rumah Tahfiz">
+              </div>
+              <h4 class="font-serif font-bold text-sm text-warm-dark">Rumah Tahfiz Salsabil</h4>
+              <p class="text-[11px] text-warm-muted leading-relaxed">Semarang. Social outreach event organizing food package distribution and community support.</p>
+            </div>
+            <a href="https://g.co/kgs/ombxu7j" target="_blank" class="text-xs font-semibold text-warm-accent hover:underline">
+              Google Maps Location <i class="fa-solid fa-arrow-up-right-from-square text-[10px] ms-1"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Get in Touch Section (Terintegrasi Google Form) -->
+    <section id="contact" class="pt-8 border-t border-warm-dark/10 space-y-8">
+      
+      <!-- Iframe Tersembunyi untuk Mencegah Redirect Halaman -->
+      <iframe name="hidden_iframe" id="hidden_iframe" style="display:none;" onload="if(window.submitted) { alert('Pesan Anda berhasil dikirim ke Google Form!'); document.getElementById('gform').reset(); window.submitted=false; }"></iframe>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-12 items-start">
+        <div class="md:col-span-5 space-y-6">
+          <div>
+            <h2 class="text-4xl font-serif text-warm-accent leading-tight">Get in Touch</h2>
+            <p class="text-lg font-serif text-warm-accent italic mt-2">I'd like to hear from you!</p>
+          </div>
+
+          <p class="text-xs text-warm-muted leading-relaxed">
+            If you have any inquiries or just want to say hi, please use the contact form! Pesan Anda akan langsung masuk ke database Google Form saya.
+          </p>
+
+          <div class="space-y-4 pt-4">
+            <div class="flex items-center space-x-3 text-xs font-medium text-warm-dark">
+              <i class="fa-regular fa-envelope text-base"></i>
+              <a href="mailto:christopherjuanmanuel@gmail.com" class="hover:underline">christopherjuanmanuel@gmail.com</a>
+            </div>
+
+            <!-- Tombol Download CV -->
+            <!-- Tombol Download CV -->
+            <!-- Tombol Download CV -->
+            <div class="pt-1">
+              <a href="CV - Christopher Juan Manuel Susanto binus.pdf" download="CV - Christopher Juan Manuel Susanto.pdf" class="inline-flex items-center gap-2 px-5 py-2.5 bg-warm-accent hover:bg-opacity-90 text-white text-xs font-semibold rounded-full shadow transition">
+                <i class="fa-solid fa-download"></i> Download CV
+              </a>
+            </div>
+
+            <!-- Social Media Icons -->
+            <div class="flex items-center space-x-4 text-base text-warm-dark pt-2">
+              <a href="https://www.instagram.com/j_susanto46/?hl=en" target="_blank" class="hover:text-warm-accent transition"><i class="fa-brands fa-instagram"></i></a>
+              <a href="https://github.com/swankill" target="_blank" class="hover:text-warm-accent transition"><i class="fa-brands fa-github"></i></a>
+              <a href="https://www.linkedin.com/in/juan-susanto-88291a29a/" target="_blank" class="hover:text-warm-accent transition"><i class="fa-brands fa-linkedin"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="md:col-span-7">
+          <!-- Form action menggunakan URL G-Form formResponse Anda -->
+          <form id="gform" action="https://docs.google.com/forms/u/0/d/e/1FAIpQLSfaHT1Fk8rnsU3U7mLP9oYd8V4bHLyJmtqPFm49bOAn3D8uuQ/formResponse" method="POST" target="hidden_iframe" onsubmit="window.submitted=true;" class="space-y-4">
+            <div class="grid grid-cols-2 gap-4">
+              <div class="space-y-1">
+                <label class="text-[11px] font-medium text-warm-dark">First Name</label>
+                <input type="text" name="entry.16096942" required class="w-full px-3 py-2 bg-transparent border border-warm-dark/30 rounded focus:outline-none focus:border-warm-accent text-xs">
+              </div>
+              <div class="space-y-1">
+                <label class="text-[11px] font-medium text-warm-dark">Last Name</label>
+                <input type="text" name="entry.948947833" class="w-full px-3 py-2 bg-transparent border border-warm-dark/30 rounded focus:outline-none focus:border-warm-accent text-xs">
+              </div>
+            </div>
+
+            <div class="space-y-1">
+              <label class="text-[11px] font-medium text-warm-dark">Email *</label>
+              <input type="email" name="entry.1110719081" required class="w-full px-3 py-2 bg-transparent border border-warm-dark/30 rounded focus:outline-none focus:border-warm-accent text-xs">
+            </div>
+
+            <div class="space-y-1">
+              <label class="text-[11px] font-medium text-warm-dark">Message</label>
+              <textarea name="entry.1728252742" rows="5" required class="w-full px-3 py-2 bg-transparent border border-warm-dark/30 rounded focus:outline-none focus:border-warm-accent text-xs resize-none"></textarea>
+            </div>
+
+            <div class="flex justify-end pt-2">
+              <button type="submit" class="px-8 py-2.5 bg-warm-accent hover:bg-opacity-90 text-white text-xs font-semibold rounded shadow transition">
+                Send Message
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- ================= PROJECT DETAIL SUB-PAGE VIEW ================= -->
+  <div id="project-detail-view" class="hidden max-w-4xl mx-auto px-6 py-12 space-y-10">
+    
+    <!-- Tombol Kembali ke Home -->
+    <div>
+      <button onclick="backToHome()" class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-warm-accent hover:underline bg-white px-4 py-2 rounded-full border border-warm-dark/10 shadow-sm transition">
+        <i class="fa-solid fa-arrow-left"></i> Kembali ke Beranda
+      </button>
+    </div>
+
+    <!-- Header / Judul Project -->
+    <div class="space-y-4 border-b border-warm-dark/10 pb-8">
+      <span id="detail-category" class="text-xs uppercase font-mono tracking-widest text-warm-accent bg-warm-accent/10 px-3 py-1 rounded-full">Kategori</span>
+      <h1 id="detail-title" class="text-4xl md:text-5xl font-serif text-warm-dark">Judul Project</h1>
+      <p id="detail-subtitle" class="text-warm-muted text-sm md:text-base leading-relaxed">Ringkasan singkat project...</p>
+    </div>
+
+    <!-- Gambar Banner Project -->
+    <div class="rounded-2xl overflow-hidden shadow-xl border border-warm-dark/10 bg-warm-card h-[380px] md:h-[450px]">
+      <img id="detail-img" src="" class="w-full h-full object-cover" alt="Project Banner">
+    </div>
+
+    <!-- Grid Konten Detail (Deskripsi & Peran Saya) -->
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pt-4">
+      
+      <!-- Penjelasan Tentang Project -->
+      <div class="md:col-span-7 space-y-6">
+        <h2 class="text-2xl font-serif text-warm-dark border-l-4 border-warm-accent pl-3">Tentang Project Ini</h2>
+        <p id="detail-description" class="text-xs md:text-sm text-warm-muted leading-relaxed">
+          Penjelasan detail mengenai latar belakang, tujuan, serta insight yang dihasilkan dari project ini.
+        </p>
+      </div>
+
+      <!-- Bagian yang Dikerjakan (Role & Contribution) -->
+      <div class="md:col-span-5 bg-white p-6 rounded-2xl border border-warm-dark/10 shadow-sm space-y-4">
+        <h3 class="text-xs uppercase font-mono tracking-wider text-warm-accent font-bold"><i class="fa-solid fa-user-gear me-1"></i> Apa Saja yang Saya Kerjakan</h3>
+        <ul id="detail-tasks" class="space-y-2 text-xs text-warm-dark leading-relaxed">
+          <!-- Diisi via JavaScript -->
+        </ul>
+        <div class="pt-4 border-t border-warm-dark/10">
+          <a id="detail-link" href="#" target="_blank" class="w-full py-2.5 bg-warm-accent hover:bg-opacity-90 text-white text-xs font-semibold rounded-lg flex items-center justify-center gap-2 shadow transition">
+            Lihat Project Asli <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- Image Modal Popup -->
+  <div id="image-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-xl max-w-xl w-full p-4 relative space-y-3">
+      <button onclick="closeImageModal()" class="absolute top-3 right-3 text-slate-500 hover:text-black">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <h3 id="modal-title" class="text-xs font-bold font-mono uppercase text-warm-dark">Certificate View</h3>
+      <div class="bg-slate-100 rounded border overflow-hidden max-h-[65vh] flex items-center justify-center">
+        <img id="modal-image" src="" alt="Certificate" class="max-h-[60vh] w-auto object-contain">
+      </div>
+    </div>
+  </div>
+
+  <!-- Secret Admin Modal -->
+  <div id="admin-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-xl max-w-sm w-full p-6 relative space-y-4">
+      <button onclick="closeAdminModal()" class="absolute top-3 right-3 text-slate-400 hover:text-black">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <h3 class="text-sm font-bold font-serif text-warm-dark">Admin Panel</h3>
+      
+      <div id="admin-auth-step" class="space-y-3">
+        <input type="password" id="admin-passcode" placeholder="Enter Passcode" class="w-full px-3 py-2 border rounded text-xs">
+        <button onclick="verifyAdmin()" class="w-full py-2 bg-warm-accent text-white rounded text-xs font-semibold">Unlock</button>
+      </div>
+
+      <div id="admin-content-step" class="hidden space-y-4">
+        <div class="space-y-2">
+          <label class="text-[10px] font-mono text-warm-muted uppercase">Add Current Activity</label>
+          <input type="text" id="new-currently-input" placeholder="Activity..." class="w-full px-3 py-2 border rounded text-xs">
+          <button onclick="addCurrentlyItem()" class="w-full py-1.5 bg-emerald-600 text-white rounded text-xs font-semibold">Add Activity</button>
+        </div>
+
+        <div class="space-y-2 border-t pt-3">
+          <label class="text-[10px] font-mono text-warm-muted uppercase">Add Certificate</label>
+          <input type="text" id="cert-title-input" placeholder="Title" class="w-full px-2 py-1 border rounded text-xs">
+          <input type="text" id="cert-issuer-input" placeholder="Issuer" class="w-full px-2 py-1 border rounded text-xs">
+          <input type="text" id="cert-target-input" placeholder="URL or Image" class="w-full px-2 py-1 border rounded text-xs">
+          <select id="cert-type-input" class="w-full px-2 py-1 border rounded text-xs">
+            <option value="url">External Link</option>
+            <option value="image">Image Lightbox</option>
+          </select>
+          <button onclick="addNewCertItem()" class="w-full py-1.5 bg-warm-accent text-white rounded text-xs font-semibold">Save Certificate</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Real-Time Clock WIB
+    function updateClock() {
+      const options = { timeZone: 'Asia/Jakarta', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false };
+      const formatter = new Intl.DateTimeFormat([], options);
+      document.getElementById('wib-clock').innerText = 'WIB ' + formatter.format(new Date());
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    // Data Detail Project
+    const projectsData = {
+      tokopedia: {
+        title: "Tokopedia Data Analysis",
+        category: "Documentation & System Design",
+        subtitle: "Analisis data transaksi serta perancangan antarmuka dan basis data.",
+        image: "tokopedia.jpeg",
+        description: "Project analisis marketplace Tokopedia yang mencakup pengolahan data perilaku belanja konsumen sekaligus perancangan arsitektur sistem dan antarmuka pengguna untuk mendukung fungsionalitas platform secara menyeluruh.",
+        tasks: [
+          "Membuat dan merancang desain UI/UX platform.",
+          "Ikut berpartisipasi aktif dalam perancangan Entity Relationship Diagram (ERD) sistem.",
+          "Menyusun dokumentasi analisis dan laporan temuan bisnis."
+        ],
+        link: "https://docs.google.com/document/d/1thC8zbln5zoRl_JoUXnaqmfYYPAnm7vTIvwO0rERN-A/edit?usp=sharing"
+      },
+      enther: {
+        title: "Enther UI/UX Design",
+        category: "Figma Prototype",
+        subtitle: "Aplikasi pembelian panel surya & pemantauan penggunaan baterai.",
+        image: "Enther.jpeg",
+        description: "Enther adalah aplikasi inovatif untuk pembelian panel surya serta pemantauan kondisi panel surya yang sudah dibeli secara real-time berdasarkan tingkat penggunaan energi harian dan pemantauan status baterai.",
+        tasks: [
+          "Merancang dan membuat keseluruhan UI/UX untuk halaman Sign In dan Login.",
+          "Menyusun alur autentikasi pengguna yang aman dan ramah pengguna.",
+          "Mendesain komponen antarmuka yang bersih dan intuitif."
+        ],
+        link: "https://www.figma.com/design/S9xWe6jUplgmItNo3eOZl3/Enther?node-id=0-1&t=GyrQ5pJBP9eEg5mo-1"
+      },
+      starwave: {
+        title: "Starwave Interface",
+        category: "Figma Prototype",
+        subtitle: "Platform e-commerce jual beli merchandise K-pop & artis.",
+        image: "Starwave.jpeg",
+        description: "Starwave adalah platform digital khusus untuk jual beli merchandise K-pop dan berbagai artis idola, dirancang untuk memberikan pengalaman belanja online yang interaktif dan menarik bagi para penggemar.",
+        tasks: [
+          "Bertanggung jawab penuh dalam membuat keseluruhan desain UI/UX dari awal hingga akhir.",
+          "Membuat wireframe, high-fidelity design, dan interaktif prototype di Figma.",
+          "Mengoptimalkan pengalaman pengguna (UX) khusus kategori e-commerce merchandise artis."
+        ],
+        link: "https://www.figma.com/design/WPaVxUPYJr51uGEbd6tIx0/Star-wave?node-id=0-1&t=V6Gd10dtNOoiWdJs-1"
+      },
+      spotify: {
+        title: "Spotify Songlist (1920–2020)",
+        category: "Tableau Dashboard & Analysis",
+        subtitle: "Visualisasi interaktif chart musik dan analisis tren lintas dekade.",
+        image: "Tableau UAS.jpeg",
+        description: "Dashboard analitik interaktif yang merangkum sejarah evolusi lagu-lagu di Spotify dari tahun 1920 hingga 2020, menampilkan pergeseran tren genre, popularitas, dan karakteristik audio lagu secara komprehensif.",
+        tasks: [
+          "Mengerjakan keseluruhan proses pengolahan data dan analisis secara mandiri.",
+          "Membuat seluruh chart dan visualisasi data interaktif di Tableau.",
+          "Menyusun dan menyajikan insight tren musik lintas dekade secara kronologis."
+        ],
+        link: "https://public.tableau.com/views/UASprojectDataVisualizationJuan2802507045/Dashboard1?:language=en-GB&publish=yes&:sid=&:redirect=auth&:display_count=n&:origin=viz_share_link"
+      }
+    };
+
+    // Fungsi Navigasi View Project Detail
+    function openProject(projectId) {
+      const proj = projectsData[projectId];
+      if (!proj) return;
+
+      document.getElementById('detail-category').innerText = proj.category;
+      document.getElementById('detail-title').innerText = proj.title;
+      document.getElementById('detail-subtitle').innerText = proj.subtitle;
+      document.getElementById('detail-img').src = proj.image;
+      document.getElementById('detail-description').innerText = proj.description;
+      document.getElementById('detail-link').href = proj.link;
+
+      const taskList = document.getElementById('detail-tasks');
+      taskList.innerHTML = '';
+      proj.tasks.forEach(task => {
+        const li = document.createElement('li');
+        li.className = "flex items-start gap-2";
+        li.innerHTML = `<i class="fa-solid fa-check text-warm-accent mt-0.5"></i> <span>${task}</span>`;
+        taskList.appendChild(li);
+      });
+
+      document.getElementById('home-view').classList.add('hidden');
+      document.getElementById('main-nav').classList.add('hidden');
+      document.getElementById('project-detail-view').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Fungsi Kembali ke Beranda
+    function backToHome() {
+      document.getElementById('project-detail-view').classList.add('hidden');
+      document.getElementById('home-view').classList.remove('hidden');
+      document.getElementById('main-nav').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Toggle Hacktiv8 Dropdown Menu
+    function toggleHacktiv8Menu(event) {
+      event.stopPropagation();
+      const dropdown = document.getElementById('hacktiv8-dropdown');
+      dropdown.classList.toggle('hidden');
+    }
+
+    function closeAllDropdowns(event) {
+      const dropdown = document.getElementById('hacktiv8-dropdown');
+      if (dropdown && !dropdown.classList.contains('hidden')) {
+        dropdown.classList.add('hidden');
+      }
+    }
+
+    function handleCertAction(type, target) {
+      if (type === 'url') {
+        window.open(target, '_blank');
+      } else if (type === 'image') {
+        document.getElementById('modal-image').src = target;
+        document.getElementById('image-modal').classList.remove('hidden');
+      }
+    }
+
+    function closeImageModal() {
+      document.getElementById('image-modal').classList.add('hidden');
+    }
+
+    function openAdminModal() {
+      document.getElementById('admin-modal').classList.remove('hidden');
+    }
+
+    function closeAdminModal() {
+      document.getElementById('admin-modal').classList.add('hidden');
+      document.getElementById('admin-auth-step').classList.remove('hidden');
+      document.getElementById('admin-content-step').classList.add('hidden');
+      document.getElementById('admin-passcode').value = '';
+    }
+
+    function verifyAdmin() {
+      const pass = document.getElementById('admin-passcode').value;
+      if (pass === 'admin123' || pass === 'juan2026') {
+        document.getElementById('admin-auth-step').classList.add('hidden');
+        document.getElementById('admin-content-step').classList.remove('hidden');
+      } else {
+        alert('Incorrect Passcode');
+      }
+    }
+
+    function addCurrentlyItem() {
+      const input = document.getElementById('new-currently-input');
+      const val = input.value.trim();
+      if (!val) return;
+      const list = document.getElementById('currently-list');
+      const count = list.children.length + 1;
+      const card = document.createElement('div');
+      card.className = "min-w-[280px] md:min-w-[320px] bg-white p-5 rounded-xl border border-warm-dark/10 shadow-sm flex flex-col justify-between space-y-3 flex-shrink-0";
+      card.innerHTML = `<span class="text-[10px] font-mono text-warm-accent uppercase tracking-wider">0${count} / Update</span><p class="text-xs text-warm-dark font-medium leading-relaxed">${val}</p>`;
+      list.appendChild(card);
+      input.value = '';
+      alert('Activity added successfully!');
+    }
+
+    function addNewCertItem() {
+      const title = document.getElementById('cert-title-input').value.trim();
+      const issuer = document.getElementById('cert-issuer-input').value.trim();
+      const target = document.getElementById('cert-target-input').value.trim();
+      const type = document.getElementById('cert-type-input').value;
+      if (!title || !issuer || !target) {
+        alert('Please fill in all certificate fields.');
+        return;
+      }
+      const container = document.getElementById('certifications-container');
+      const item = document.createElement('div');
+      item.className = "bg-white p-4 rounded-xl border border-warm-dark/10 flex items-center justify-between shadow-sm";
+      item.innerHTML = `<div><h3 class="text-xs font-bold text-warm-dark">${title}</h3><p class="text-[10px] text-warm-muted">${issuer}</p></div><button onclick="handleCertAction('${type}', '${target}')" class="text-xs font-semibold text-warm-accent hover:underline">${type === 'url' ? 'Verify' : 'View'} <i class="fa-solid fa-arrow-up-right-from-square text-[10px] ms-1"></i></button>`;
+      container.appendChild(item);
+      document.getElementById('cert-title-input').value = '';
+      document.getElementById('cert-issuer-input').value = '';
+      document.getElementById('cert-target-input').value = '';
+      alert('Certificate added successfully!');
+    }
+  </script>
+</body>
+</html>
+
+ini kok codingan foto profil saya ga muncul ya?
