@@ -313,6 +313,23 @@
             <div class="w-9 h-9 rounded-xl bg-slate-100 group-hover:bg-exec-dark group-hover:text-white flex items-center justify-center transition"><i class="fa-solid fa-arrow-right text-xs"></i></div>
           </div>
         </div>
+
+        <!-- ISAD FINAL PROJECT -->
+        <div onclick="openProject('isad')" class="md:col-span-12 bento-card p-4 group cursor-pointer flex flex-col justify-between space-y-4">
+          <div class="h-80 rounded-2xl overflow-hidden bg-[#EFECE6] border border-exec-border relative">
+            <img src="ISAD.png" class="w-full h-full object-contain p-3 group-hover:scale-[1.03] transition duration-500" alt="ISAD Final Project - Fishbone Diagram">
+            <div class="absolute inset-0 bg-slate-900/40 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+              <span class="px-4 py-2 bg-white text-exec-dark text-xs font-semibold rounded-xl shadow-lg flex items-center gap-2">Inspect Case Study <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i></span>
+            </div>
+          </div>
+          <div class="px-2 pb-1 flex items-center justify-between">
+            <div>
+              <span class="text-[10px] font-mono uppercase text-exec-accent font-semibold">System Modeling • Activity, Use Case & Fishbone</span>
+              <h3 class="font-bold text-lg text-exec-dark group-hover:text-exec-accent transition">ISAD Final Project — Sistem Informasi Hampiness</h3>
+            </div>
+            <div class="w-9 h-9 rounded-xl bg-slate-100 group-hover:bg-exec-dark group-hover:text-white flex items-center justify-center transition"><i class="fa-solid fa-arrow-right text-xs"></i></div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -550,7 +567,7 @@
         <p id="detail-subtitle" class="text-exec-muted text-sm leading-relaxed">Ringkasan singkat project...</p>
       </div>
 
-      <div class="rounded-2xl overflow-hidden border border-exec-border bg-slate-100 h-[320px] md:h-[440px]">
+      <div id="detail-img-container" class="rounded-2xl overflow-hidden border border-exec-border bg-slate-100 h-[320px] md:h-[440px]">
         <img id="detail-img" src="" class="w-full h-full object-cover" alt="Project Banner">
       </div>
 
@@ -720,6 +737,19 @@
           "Menyusun dan menyajikan insight tren musik lintas dekade secara kronologis."
         ],
         link: "https://public.tableau.com/views/UASprojectDataVisualizationJuan2802507045/Dashboard1?:language=en-GB&publish=yes&:sid=&:redirect=auth&:display_count=n&:origin=viz_share_link"
+      },
+      isad: {
+        title: "ISAD Final Project — Sistem Informasi Hampiness",
+        category: "System Analysis & Design",
+        subtitle: "Perancangan analisis sistem aplikasi hampers berbasis mobile menggunakan Fishbone, Use Case, dan Activity Diagram.",
+        image: "ISAD.png",
+        description: "Final Project mata kuliah Information Systems Analysis and Design (ISAD) untuk pengembangan Sistem Informasi Hampiness—aplikasi pemesanan paket hampers yang menghubungkan pelanggan, vendor, dan admin dengan arsitektur 3-Tier Client/Server.",
+        tasks: [
+          "Menyusun Fishbone Diagram untuk mengidentifikasi akar permasalahan bisnis dan kebutuhan sistem.",
+          "Merancang Use Case Diagram beserta Use Case Description untuk aktor Pelanggan, Vendor, dan Admin.",
+          "Membuat Activity Diagram untuk memodelkan alur proses pemesanan, pengiriman, dan pelaporan sistem."
+        ],
+        link: "https://docs.google.com/document/d/1hq7_Y9BjbStDJH67r1jowdiRO4_pnvQBHW8gRh1lVBc/edit?tab=t.0"
       }
     };
 
@@ -729,7 +759,21 @@
       document.getElementById('detail-category').innerText = proj.category;
       document.getElementById('detail-title').innerText = proj.title;
       document.getElementById('detail-subtitle').innerText = proj.subtitle;
-      document.getElementById('detail-img').src = proj.image;
+
+      const imgContainer = document.getElementById('detail-img-container');
+      const detailImg = document.getElementById('detail-img');
+      if (proj.image) {
+        detailImg.src = proj.image;
+        if (projectId === 'isad') {
+          detailImg.className = "w-full h-full object-contain bg-white p-4";
+        } else {
+          detailImg.className = "w-full h-full object-cover";
+        }
+        imgContainer.classList.remove('hidden');
+      } else {
+        imgContainer.classList.add('hidden');
+      }
+
       document.getElementById('detail-description').innerText = proj.description;
       document.getElementById('detail-link').href = proj.link;
 
