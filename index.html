@@ -340,7 +340,7 @@
           <p class="text-xs font-mono uppercase tracking-widest text-exec-accent font-semibold">03 / Verified Credentials</p>
           <h2 class="text-2xl md:text-3xl font-bold tracking-tight text-exec-dark mt-1">Professional Certifications</h2>
         </div>
-        <span class="text-xs font-mono text-exec-muted">7 Verified Records</span>
+        <span class="text-xs font-mono text-exec-muted">8 Verified Records</span>
       </div>
 
       <div id="certifications-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
@@ -382,10 +382,24 @@
             <h3 class="text-xs font-bold text-exec-dark leading-snug">Hacktiv8 Certificates</h3>
           </div>
           <div class="relative self-start">
-            <button onclick="toggleHacktiv8Menu(event)" class="text-xs font-semibold text-exec-accent hover:underline flex items-center gap-1">Select Document <i class="fa-solid fa-chevron-down text-[10px]"></i></button>
-            <div id="hacktiv8-dropdown" class="hidden absolute left-0 mt-2 w-56 bg-white border border-exec-border rounded-xl shadow-xl z-30 p-1.5 space-y-1">
+            <button onclick="toggleCertMenu(event, 'hacktiv8-dropdown')" class="text-xs font-semibold text-exec-accent hover:underline flex items-center gap-1">Select Document <i class="fa-solid fa-chevron-down text-[10px]"></i></button>
+            <div id="hacktiv8-dropdown" class="cert-dropdown hidden absolute left-0 mt-2 w-56 bg-white border border-exec-border rounded-xl shadow-xl z-30 p-1.5 space-y-1">
               <a href="https://students.hacktiv8.com/certificates/09744f51-06f2-42e8-8fde-48d43287d955" target="_blank" class="block px-3 py-2 text-xs text-exec-dark hover:bg-slate-100 hover:text-exec-accent rounded-lg transition"><i class="fa-solid fa-robot me-1.5 text-exec-accent"></i> AI-Agent Certificate</a>
               <a href="https://students.hacktiv8.com/certificates/e0013a97-b439-4a7c-b5fd-57f32e852fd8" target="_blank" class="block px-3 py-2 text-xs text-exec-dark hover:bg-slate-100 hover:text-exec-accent rounded-lg transition"><i class="fa-solid fa-file-invoice me-1.5 text-exec-accent"></i> Academic Transcript</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="bento-card p-5 flex flex-col justify-between space-y-4 relative">
+          <div class="space-y-1">
+            <span class="text-[10px] font-mono text-exec-muted uppercase">BINUS University • Beelingua</span>
+            <h3 class="text-xs font-bold text-exec-dark leading-snug">Advanced English C2 (Beelingua)</h3>
+          </div>
+          <div class="relative self-start">
+            <button onclick="toggleCertMenu(event, 'beelingua-dropdown')" class="text-xs font-semibold text-exec-accent hover:underline flex items-center gap-1">Select Certificate <i class="fa-solid fa-chevron-down text-[10px]"></i></button>
+            <div id="beelingua-dropdown" class="cert-dropdown hidden absolute left-0 mt-2 w-64 bg-white border border-exec-border rounded-xl shadow-xl z-30 p-1.5 space-y-1">
+              <a href="Beelingua-2026-C-gANwhHxJpOKlL.pdf" target="_blank" class="block px-3 py-2 text-xs text-exec-dark hover:bg-slate-100 hover:text-exec-accent rounded-lg transition"><i class="fa-solid fa-file-pdf me-1.5 text-red-500"></i> CEFR C2.1 — Advanced English</a>
+              <a href="Beelingua-2026-C-9HbUUrWAq3KTp.pdf" target="_blank" class="block px-3 py-2 text-xs text-exec-dark hover:bg-slate-100 hover:text-exec-accent rounded-lg transition"><i class="fa-solid fa-file-pdf me-1.5 text-red-500"></i> CEFR C2.2 — Market Research & Business Comm.</a>
             </div>
           </div>
         </div>
@@ -797,14 +811,18 @@
       if (scrollTop) window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function toggleHacktiv8Menu(event) {
+    function toggleCertMenu(event, dropdownId) {
       event.stopPropagation();
-      document.getElementById('hacktiv8-dropdown').classList.toggle('hidden');
+      document.querySelectorAll('.cert-dropdown').forEach(menu => {
+        if (menu.id !== dropdownId) menu.classList.add('hidden');
+      });
+      document.getElementById(dropdownId).classList.toggle('hidden');
     }
 
     function closeAllDropdowns() {
-      const dropdown = document.getElementById('hacktiv8-dropdown');
-      if (dropdown && !dropdown.classList.contains('hidden')) dropdown.classList.add('hidden');
+      document.querySelectorAll('.cert-dropdown').forEach(menu => {
+        menu.classList.add('hidden');
+      });
     }
 
     function handleCertAction(type, target) {
