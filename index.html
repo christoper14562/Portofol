@@ -116,12 +116,29 @@
           </p>
         </div>
 
-        <div class="pt-2 space-y-3">
-          <div>
-            <a href="CV - Christopher Juan Manuel Susanto Binus 28.pdf" download="CV - Christopher Juan Manuel Susanto Binus 28.pdf" class="inline-flex items-center gap-2 px-5 py-2.5 bg-exec-accent hover:bg-blue-800 text-white text-xs font-semibold rounded-xl shadow-sm transition">
-              <i class="fa-solid fa-download text-[11px]"></i> Download CV
-            </a>
-          </div>
+          <div class="pt-2 space-y-3">
+            <div class="relative inline-block">
+              <button onclick="toggleCertMenu(event, 'cv-dropdown')" class="inline-flex items-center gap-2 px-5 py-2.5 bg-exec-accent hover:bg-blue-800 text-white text-xs font-semibold rounded-xl shadow-sm transition">
+                <i class="fa-solid fa-download text-[11px]"></i> Download CV <i class="fa-solid fa-chevron-down text-[10px] ms-1"></i>
+              </button>
+              <div id="cv-dropdown" class="cert-dropdown hidden absolute left-0 mt-2 w-64 bg-white border border-exec-border rounded-xl shadow-xl z-30 p-1.5 space-y-1">
+                <a href="CV - Christopher Juan Manuel Susanto Binus 28.pdf" download="CV - Christopher Juan Manuel Susanto Binus 28.pdf" class="flex items-center gap-2.5 px-3 py-2.5 text-xs text-exec-dark hover:bg-slate-100 hover:text-exec-accent rounded-lg transition">
+                  <i class="fa-solid fa-file-pdf text-red-500 text-sm"></i>
+                  <div>
+                    <p class="font-semibold">CV General (Data / BI)</p>
+                    <p class="text-[10px] text-exec-muted">Versi umum &amp; data analytics</p>
+                  </div>
+                </a>
+                <a href="CV System Analyst - Christopher Juan Manuel Susanto Binus 28.pdf" download="CV System Analyst - Christopher Juan Manuel Susanto Binus 28.pdf" class="flex items-center gap-2.5 px-3 py-2.5 text-xs text-exec-dark hover:bg-slate-100 hover:text-exec-accent rounded-lg transition">
+                  <i class="fa-solid fa-file-pdf text-blue-600 text-sm"></i>
+                  <div>
+                    <p class="font-semibold">CV System Analyst</p>
+                    <p class="text-[10px] text-exec-muted">Fokus analisis &amp; desain sistem</p>
+                  </div>
+                </a>
+              </div>
+            </div>
+
 
           <div class="flex flex-wrap items-center gap-3">
             <button onclick="scrollToSection('projects')" class="px-5 py-2.5 bg-exec-dark hover:bg-exec-accent text-white text-xs font-semibold rounded-xl transition flex items-center gap-2">
